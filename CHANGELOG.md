@@ -8,6 +8,20 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.1.15] - 2026-12-06
+
 - Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-12-06).
 
 - **Added**
@@ -224,7 +238,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ---
 
-[Unreleased]: https://github.com/Plasius-LTD/scene-runtime/compare/v0.1.14...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/scene-runtime/compare/v0.1.15...HEAD
 
 
 [0.1.3]: https://github.com/Plasius-LTD/scene-runtime/releases/tag/v0.1.3
@@ -239,3 +253,4 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 [0.1.12]: https://github.com/Plasius-LTD/scene-runtime/releases/tag/v0.1.12
 [0.1.13]: https://github.com/Plasius-LTD/scene-runtime/releases/tag/v0.1.13
 [0.1.14]: https://github.com/Plasius-LTD/scene-runtime/releases/tag/v0.1.14
+[0.1.15]: https://github.com/Plasius-LTD/scene-runtime/releases/tag/v0.1.15
