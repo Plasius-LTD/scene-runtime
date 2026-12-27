@@ -15,7 +15,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
   - (placeholder)
 
 - **Fixed**
-  - (placeholder)
+  - Overlay validation reports indexed issues for malformed collision rules and continues checking later rules without throwing.
 
 - **Security**
   - (placeholder)

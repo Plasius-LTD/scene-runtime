@@ -390,8 +390,18 @@ export function validateSceneRuntimeOverlayComposition(
   }
 
   if (Array.isArray(value.collisionRules)) {
-    value.collisionRules.forEach((rule, index) => {
+    for (const [index, rule] of value.collisionRules.entries()) {
       const path = `$.collisionRules[${index}]`;
+      if (rule === null || typeof rule !== "object" || Array.isArray(rule)) {
+        pushIssue(issues, {
+          code: "invalid-type",
+          path,
+          message: "Expected a collision rule object.",
+        });
+        valid = false;
+        continue;
+      }
+
       if (!OWNERS.has(rule.existingOwner) || !OWNERS.has(rule.incomingOwner)) {
         pushIssue(issues, {
           code: "invalid-value",
@@ -430,7 +440,7 @@ export function validateSceneRuntimeOverlayComposition(
         });
         valid = false;
       }
-    });
+    }
   } else if (value.collisionRules !== undefined) {
     pushIssue(issues, {
       code: "invalid-type",
