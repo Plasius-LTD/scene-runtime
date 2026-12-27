@@ -138,6 +138,51 @@ describe("player-system overlay composition", () => {
     );
   });
 
+  it("reports one indexed issue per malformed rule and keeps validating later rules", () => {
+    const result = validateSceneRuntimeOverlayComposition({
+      ...request,
+      collisionRules: [
+        null,
+        false,
+        1,
+        "stack",
+        [],
+        {
+          existingOwner: "player-system",
+          incomingOwner: "party-system",
+          zoneId: "missing-zone",
+          kind: "ghost-panel",
+          resolution: "bounce",
+        },
+      ],
+    });
+
+    expect(result.valid).toBe(false);
+    expect(result.value).toBeUndefined();
+    expect(result.issues.map(({ code, path }) => [code, path])).toEqual([
+      ["invalid-type", "$.collisionRules[0]"],
+      ["invalid-type", "$.collisionRules[1]"],
+      ["invalid-type", "$.collisionRules[2]"],
+      ["invalid-type", "$.collisionRules[3]"],
+      ["invalid-type", "$.collisionRules[4]"],
+      ["missing-reference", "$.collisionRules[5].zoneId"],
+      ["invalid-value", "$.collisionRules[5].kind"],
+      ["invalid-value", "$.collisionRules[5].resolution"],
+    ]);
+  });
+
+  it("rejects missing collision rules in sparse arrays before composition", () => {
+    const result = validateSceneRuntimeOverlayComposition({
+      ...request,
+      collisionRules: new Array(1),
+    });
+
+    expect(result.valid).toBe(false);
+    expect(result.issues).toMatchObject([
+      { code: "invalid-type", path: "$.collisionRules[0]" },
+    ]);
+  });
+
   it("rejects malformed surface, focus, and collision rule details", () => {
     const result = validateSceneRuntimeOverlayComposition({
       layout: request.layout,

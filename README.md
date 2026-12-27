@@ -49,6 +49,12 @@ npm run pack:check
 - collision rules declare whether a surface stacks, replaces an existing owner, or suspends the incoming surface
 - combat behavior is explicit per surface: `persist`, `reduce`, or `suspend`
 
+`validateSceneRuntimeOverlayComposition()` checks collision rules in array order.
+A missing entry, `null`, a primitive, or an array produces one `invalid-type` issue
+at `$.collisionRules[index]`. Validation continues with later rules and reports
+field errors on objects. If any rule fails, validation returns `valid: false`
+and `composeSceneRuntimeOverlayComposition()` rejects the request with an error.
+
 <!-- BEGIN PLASIUS RELEASE INTEGRITY -->
 ## Release integrity
 
